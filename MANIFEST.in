@@ -1,4 +1,4 @@
-include README.md LICENSE DATA_LICENSES.md CITATION.cff CHANGELOG.md CONTRIBUTING.md
+include .zenodo.json README.md LICENSE DATA_LICENSES.md CITATION.cff CHANGELOG.md CONTRIBUTING.md
 include requirements-lock-py312.txt
 include .gitattributes .gitignore
 recursive-include docs *.md

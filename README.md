@@ -1,46 +1,56 @@
+<div align="center">
+  <p align="center">
+    <img src="assets/logo.png" alt="E-BatP logo" width="430" />
+  </p>
+  <h1>Electrochemical Battery Parameters (E-BatP)</h1>
+  <p>Curated by <a href="https://github.com/FrankSuperG">Feng Guo</a> · <a href="#research-collaboration">Research collaboration</a></p>
+</div>
+
 <p align="center">
-  <img src="assets/logo.png" width="640" alt="E-BatP — Electrochemical Battery Parameters">
-</p>
-<h1 align="center">E-BatP — Electrochemical Battery Parameters</h1>
-<p align="center"><strong>Traceable electrochemical parameters, connected to the cells and experiments behind them.</strong></p>
-<p align="center">
-  <a href="https://github.com/FrankSuperG/electrochemical-battery-parameters/actions"><img src="https://github.com/FrankSuperG/electrochemical-battery-parameters/actions/workflows/ci.yml/badge.svg" alt="Catalog and package checks"></a>
-  <img src="https://img.shields.io/badge/version-0.16.0-287b78" alt="Version 0.16.0">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-203c4c" alt="Python 3.10 or later">
-  <a href="DATA_LICENSES.md"><img src="https://img.shields.io/badge/data-per--source%20licenses-758d89" alt="Per-source data licenses"></a>
+  <a href="https://github.com/FrankSuperG/electrochemical-battery-parameters/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/FrankSuperG/electrochemical-battery-parameters" /></a>
+  <a href="https://github.com/FrankSuperG/electrochemical-battery-parameters/actions/workflows/ci.yml"><img alt="Catalog and package checks" src="https://github.com/FrankSuperG/electrochemical-battery-parameters/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code-MIT-blue" /></a>
+  <a href="DATA_LICENSES.md"><img alt="Data licenses vary by source" src="https://img.shields.io/badge/data-per--source%20licenses-758d89" /></a>
+  <img alt="19 cell or study packages" src="https://img.shields.io/badge/cell%20or%20study%20packages-19-2f855a" />
+  <img alt="90 OCP records" src="https://img.shields.io/badge/OCP%20records-90-2b6cb0" />
 </p>
 
-E-BatP is a multi-material library of traceable lithium-ion battery model parameters for **Doyle-Fuller-Newman (DFN/P2D)**, **single-particle (SPM)** and **single-particle with electrolyte dynamics (SPMe)** models. It covers electrode **open-circuit potential (OCP)** curves, solid-state diffusion, reaction kinetics, geometry, transport and thermal parameters. Records keep their original definitions, conditions, processing history and cell-match evidence. Parameters with different model conventions are not automatically interchangeable.
+**Electrochemical Battery Parameters (E-BatP)** is a searchable library of **lithium-ion battery model parameters** for Doyle–Fuller–Newman (DFN/P2D), single-particle (SPM) and single-particle models with electrolyte dynamics (SPMe). Use it to find electrode open-circuit potential (OCP) curves, diffusion coefficients and kinetic parameters, trace them to their sources and check which full-cell experiments match your model.
 
-Find **GITT** (galvanostatic intermittent titration) diffusion and exchange-current data, **EIS** (electrochemical impedance spectroscopy) evidence, and full-cell tests including **constant-current charge/discharge** and drive cycles. Start with [OCP by material](data/ocp/README.md) for LFP, NMC, graphite and other electrodes, or [cell and study entries](data/README.md) for model-specific records. Source licenses, match levels and missing channels are explicit; entries can be partial references.
+**Start with what you know.** [Cell or study](#battery-model-index) · [Electrode material](data/ocp/README.md) · [Test conditions](data/full-cell/README.md) · [Local viewer](#install-and-browse) · [Python examples](#python-and-cli)
 
-**Project scope:** curate, document and export electrochemical model parameters. Full-cell tests provide supporting references for those parameters. Model simulation, parameter fitting and model validation are outside this repository's scope. Full-cell tests are retained as source observations with matching evidence; no model-performance results are reported.
+## What This Library Provides
 
-**Reuse:** original E-BatP code and documentation are [MIT licensed](LICENSE). Bundled data and third-party implementations retain their [source-specific licenses](DATA_LICENSES.md).
+Version 0.16.1 covers **19 cell or study packages**. You can browse the tables on GitHub without installing Python. Open a record to check its units, temperature, data source, model assumptions and reuse terms.
 
-**v0.16.0: 90 electrode-curve records · 13 material labels · 1,041 other parameter records · 51 supporting full-cell branch/test files · 19 cell or study entries.** Curves comprise 62 measured pseudo-OCP branches, 7 published tables/fits, 19 expressions and **2 modeled PD-ECM OCPn tables**. Exported branches/files are not independent cells. Three temperature-rise sidecars and the M50LT frequency-domain evidence table remain additional data. The viewer runs locally; no public hosting workflow is configured.
+| What you need | Coverage | Where to start |
+|---|---|---|
+| Electrode OCP | 90 records across 13 material labels, including 62 measured pseudo-OCP branches, 7 published tables or fits, 19 expressions and 2 modeled OCPn tables | [Curves by material](data/ocp/README.md) |
+| Diffusion | 124 records across 13 packages, including temperature dependence and direction-specific fits | [LG MJ1 diffusion CSV](data/parameters/lg-mj1-dlr-sintef--diffusion.csv) |
+| Reaction kinetics | 94 records across 13 packages, including exchange-current relations and grouped inputs | [LG M50 kinetics CSV](data/parameters/lg-m50--kinetics.csv) |
+| Other model inputs | 823 records covering geometry, electrodes, thermal properties, transport, operating limits, initial state and thermodynamics | [Parameter files](data/parameters/) |
+| Supporting tests | 51 packaged full-cell branch or test files and 357 file or archive locations across 11 external sources | [Full-cell tests](data/full-cell/README.md) · [File locations](data/full-cell/files.csv) |
 
-File-level follow-up: **[OCP-first search: 21 source families and five additions](docs/OCP_FIRST_EXPANSION.md)** · [Panasonic NCR18650B: four sources, tests and ageing](docs/NCR18650B.md) · [original seven-source review](docs/EXTERNAL_FILE_REVIEW.md) · [selected file/container locations](data/full-cell/files.csv). Source-listed filenames, archive-directory evidence and reviewed contents remain separate. OCP, diffusion and kinetics associations are recorded independently.
+The **1,041 non-OCP records** include fitted parameters, assumptions, borrowed functions and optional model inputs. Several records can describe one physical property. A package can cover only part of a model. See [coverage and gaps](docs/PARAMETER_AUDIT.md) and [source licenses](DATA_LICENSES.md).
 
-Supporting full-cell references: **[LFP](data/full-cell/LFP.md) · [NMC](data/full-cell/NMC.md) · [NCA](data/full-cell/NCA.md) · [LCO](data/full-cell/LCO.md) · [NCO](data/full-cell/NCO.md)**. Eleven parameter-linked external source records include 357 selected locators for electrode-source anchors and full-cell rate, temperature, dynamic, ageing and EIS data where verified. [The source table includes OCP anchor and Ageing data columns](data/full-cell/README.md). Large payloads stay with their providers; these links are separate from the 51 retained packaged test files. [Review sources, licenses and matching limits](docs/FULL_CELL_DATASETS.md).
+## Choosing Parameters for a Cell
 
-New characterization package: [LG MJ1 / DLR-SINTEF](data/cells/lg-mj1-dlr-sintef.md): four pseudo-OCP branches, 22 scalar/specification records and 20 native parameter tables, including model/direction-specific GITT fits. Read the [MJ1 source and matching review](docs/LG_MJ1.md). **Same-study intact-cell test data remain missing.** The [final project review](docs/FINAL_REVIEW.md) records checked boundaries and remaining gaps.
+**Which LG cell data can I use together?** Start with the study and cell designation, then check whether the electrodes and test data came from the same specimen. The examples below illustrate why the distinction matters.
 
-Earlier matched study: [LG M50LT / Hallemans2025](data/cells/lg-m50lt-hallemans2025.md), with 18 grouped fitted values and 164,953 measured drive-cycle t/I/V rows. Read the [definitions, OCP reuse review and missing-item ledger](docs/HALLEMANS2025.md). OCP permission remains unresolved; no M50LT electrode curves are redistributed.
+| Cell and source | What is available | What to check before use |
+|---|---|---|
+| [LG M50](data/batteries/lg-m50.md) | Two electrode OCP expressions and three packaged full-cell files | Check the current sign and charge/discharge direction when using the original CSVs. |
+| [LG M50, O’Regan](data/batteries/lg-m50-oregan2022.md) | Characterization tables and model inputs with reused OCP expressions | Keep the experimental tables separate from the [model implementation](docs/OREGAN2022.md). |
+| [LG M50LT, Hallemans](data/batteries/lg-m50lt-hallemans2025.md) | Grouped SPMe parameters and a drive-cycle record | Grouped values require the study’s equations. [OCP reuse rights remain unresolved](docs/HALLEMANS2025.md). |
+| [LG MJ1, DLR–SINTEF](data/batteries/lg-mj1-dlr-sintef.md) | Four pseudo-OCP branches and direction-specific GITT fits | The [source review](docs/LG_MJ1.md) found no matching intact-cell test in the same study. |
 
-New LFP packages: [ISU-UConn laboratory half/full-cells](data/cells/isu-uconn-lfp-graphite-lab.md) and [A123 18650M1A / Jahn2024](data/cells/a123-18650m1a-jahn2024.md). Read the [selection, matching and missing-channel notes](docs/LFP_STUDIES.md), including ISU's unresolved reference details and A123's modeled OCPn representation.
-
-New LFP source: [HAIDI HDCF18650-1800 / Rehm2025](data/batteries/haidi-hdcf18650-1800-rehm2025.md): seven native pseudo-OCP branches at 25 C and same-study six-temperature charge/discharge/GEIS dataset links. One source cathode branch is quarantined; original full-cell filenames/headers remain unverified. [Read the rights and definitions](docs/HAIDI_REHM2025.md).
-
-**Admission rule:** each active cell/study package and supporting external source must contain or explicitly reference at least one stored electrode OCP, diffusion or kinetics record. Full-cell OCV, EIS spectra, cycling traces and geometry/thermal values alone do not meet this rule. Incomplete parameter sets remain welcome; match levels and missing components stay explicit. See [project scope](docs/PROJECT_SCOPE.md).
+For a measured branch, check whether the horizontal axis represents normalized throughput or electrode lithium fraction. Converting between them requires a mapping specific to the electrode. For kinetic inputs, check the rate law, concentration units and reference temperature before comparing values.
 
 ## Battery model index
 
-**[Browse by battery model](data/batteries/README.md) · [Browse all data](data/README.md) · [OCP by material](data/ocp/README.md) · [Full-cell tests by material](data/full-cell/README.md) · [How to download and use](docs/DATA_ACCESS.md)**
+[LFP](#lfp) · [NMC](#nmc) · [NCA](#nca) · [LCO](#lco) · [NCO](#nco) · [All cells](data/batteries/README.md) · [Download guide](docs/DATA_ACCESS.md)
 
-**Storage rule:** extract reusable OCP and model parameters into source-traceable CSV/JSON records in this repository; retain new full-cell tests as descriptions and external download links. Permission or definition gaps remain explicit. Existing packaged full-cell tests are retained only for admitted parameter packages. [Fixed formats and extraction scope](docs/PARAMETER_STORAGE.md).
-
-No installation is needed to browse or download files from GitHub. Choose a battery below: OCP and category-specific diffusion/kinetics links open repository data; full-cell links open per-source conditions and file locations. For LFP and other material-level OCP measurements, use the **OCP by material** index. On a file page, use **Raw / download raw file** to save the complete file; keep its metadata and license. See the [download guide](docs/DATA_ACCESS.md) for examples.
+Choose a cell to inspect the study and its limitations. The OCP, diffusion and kinetics columns link directly to the relevant records. For supporting tests, check the matching notes before combining sources.
 
 <!-- DATA_QUICKLINKS_START -->
 
@@ -104,10 +114,16 @@ NCR18650B includes four extracted HNEI half-cell branches and four full-cell sou
 
 Missing OCP or tests are marked explicitly. Mohtat has separate author and PyBaMM parameter variants; choose one. Generated formula samples are labeled and are not measurements.
 
-**Get involved:** [Contribute data](templates/README.md) · [Suggest a source](.github/ISSUE_TEMPLATE/source-suggestion.md) · [Research collaboration](#maintainer-and-collaboration)
+**Get involved:** [Contribute data](templates/README.md) · [Suggest a source](.github/ISSUE_TEMPLATE/source-suggestion.md) · [Research collaboration](#research-collaboration)
 
 <details>
 <summary>Detailed material coverage and cell-matching evidence</summary>
+
+## Source reviews
+
+- [Scope and admission criteria](docs/PROJECT_SCOPE.md) · [Storage formats](docs/PARAMETER_STORAGE.md) · [Catalog review](docs/FINAL_REVIEW.md)
+- [OCP source search](docs/OCP_FIRST_EXPANSION.md) · [External file review](docs/EXTERNAL_FILE_REVIEW.md) · [Full-cell data and licenses](docs/FULL_CELL_DATASETS.md)
+- [ISU–UConn and A123 LFP studies](docs/LFP_STUDIES.md) · [HAIDI harvested electrodes](docs/HAIDI_REHM2025.md) · [P45B source review](docs/TUM_OCP_RIGHTS.md)
 
 ## Material coverage
 
@@ -162,7 +178,7 @@ The [official PyBaMM release notes](https://github.com/pybamm-team/pybamm-data/r
 
 ## Install and browse
 
-Use Python 3.10+; Python 3.12 is recommended.
+Use Python 3.10 or later. The example uses Python 3.12.
 
 ```bash
 git clone https://github.com/FrankSuperG/electrochemical-battery-parameters.git
@@ -299,7 +315,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the review and import workflow. Open 
 
 See the [prepublication review](docs/PREPUBLICATION_REVIEW.md) for the current audit scope and remaining limits, and [candidate data sources](docs/DATA_CANDIDATES.md) for newly reviewed leads. Candidate sources are separate from imported catalog records.
 
-## Maintainer and collaboration
+## Acknowledgements
+
+Feng Guo acknowledges support from the Research Foundation – Flanders (FWO) through a Senior Postdoctoral Fellowship (grant number **1252326N**).
+
+## Research Collaboration
 
 **Feng Guo** conducts battery research at VITO and UHasselt in Belgium as an FWO Senior Postdoctoral Fellow. He works on electrochemical models for battery management, with interests in parameter identification, state estimation, fault diagnosis and control. He develops [CPG-SPMT](https://github.com/FrankSuperG/CPG-SPMT) and maintains this parameter library and the [Electrochemical Battery Model Atlas](https://github.com/FrankSuperG/electrochemical-battery-model-atlas).
 
@@ -307,9 +327,17 @@ Collaboration is welcome on parameter curation, source matching, electrochemical
 
 [Google Scholar](https://scholar.google.com/citations?user=z2SHUxkAAAAJ&hl=en) · [Academic homepage](https://franksuperg.github.io/feng-guo-academic/) · [GitHub](https://github.com/FrankSuperG)
 
+## Citation
+
+> Guo, F. (2026). *E-BatP — Electrochemical Battery Parameters* (Version 0.16.1) [Software]. [GitHub](https://github.com/FrankSuperG/electrochemical-battery-parameters).
+
+Report the cell or study ID, parameter or curve ID, and the variant you used. Cite the original data and model sources alongside the software.
+
+[Citation metadata](CITATION.cff) · [Zenodo metadata](.zenodo.json) · [Change history](CHANGELOG.md)
+
 ## Attribution and licenses
 
-Cite the scientific sources for the records you use and retain upstream notices. Project code, documentation and logo use MIT; experimental data and imported implementations keep their source licenses. See [DATA_LICENSES.md](DATA_LICENSES.md) and [CITATION.cff](CITATION.cff).
+Retain upstream notices. The MIT license covers the original software, documentation and logo. Experimental data and imported implementations keep their source licenses. See [DATA_LICENSES.md](DATA_LICENSES.md) and [CITATION.cff](CITATION.cff).
 
 | Source | Role / license |
 |---|---|
@@ -323,7 +351,7 @@ Cite the scientific sources for the records you use and retain upstream notices.
 | [BPX example](https://github.com/FaradayInstitution/BPX/blob/0f591336937c2c57509f20ab23f9908e58f7a757/examples/lfp_18650_cell_BPX.json) | LFP parameter example · MIT |
 | [O'Regan et al., 2022](https://doi.org/10.1016/j.electacta.2022.140700), [parameter tables](https://zenodo.org/records/5171874) | LG M50 experimental tables · CC BY 4.0; separate model implementation · BSD-3-Clause; three Cp files quarantined |
 | [Lin et al., 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC10938860/), [data](https://ora.ox.ac.uk/objects/uuid:5f4abb09-c993-4799-9cb1-980218bde513), [code](https://github.com/Battery-Intelligence-Lab/multiscale-coupling/tree/dba3649f2eeb4228d2849e4d4e748c91ed6ad7a4) | AMP20 fitted parameters / observations · CC BY 4.0; code · BSD-2-Clause |
-| [Kumtepeli et al., 2026](https://doi.org/10.1016/j.jpowsour.2025.238764), [Oxford data](https://ora.ox.ac.uk/objects/uuid:fe9bad3e-8a72-4e3b-8f01-fec3324b6758) | 9 Ah study family / observations · CC BY 4.0 data |
+| [Kumtepeli et al., 2026](https://doi.org/10.1016/j.jpowsour.2025.238764), [Oxford data](https://ora.ox.ac.uk/objects/uuid:fe9bad3e-8a72-4e3b-8f01-fec3324b6758) | Historical 9 Ah reference, excluded from the active catalog · CC BY 4.0 data |
 | [Ecker I](https://doi.org/10.1149/2.0551509jes), [Ecker II](https://doi.org/10.1149/2.0541509jes), [Richardson2020](https://doi.org/10.1016/j.electacta.2020.135862) | Kokam characterization, validation and fitted/digitized curve lineage |
 | [Ai2020](https://doi.org/10.1149/2.0122001JES), [Rieger2016](https://doi.org/10.1149/2.0441608jes) | Enertech parameterization and experimental lineage; borrowing remains explicit |
 | [PyBaMM data v1.0.2](https://github.com/pybamm-team/pybamm-data/releases/tag/v1.0.2) | Versioned experimental redistribution and published OCP tables · BSD-3-Clause; separate notice retained |

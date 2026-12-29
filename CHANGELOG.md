@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.1 — 2026-12-29
+
+- Added a task-based overview, direct data links and a worked comparison of four LG cell and study packages.
+- Added Zenodo metadata, author identification and FWO acknowledgement.
+- Retained all parameter records, measurement files and source-specific license notices unchanged.
+
 ## 0.16.0 — 2026-10-24
 
 - Focused admission on electrochemical model parameters: every active cell and supporting external source requires at least one stored OCP, diffusion or kinetics record. Validator rejects test-only additions. Full-cell OCV and measurement traces do not qualify as electrode parameters.

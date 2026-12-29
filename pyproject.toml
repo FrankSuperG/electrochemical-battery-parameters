@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "electrochemical-battery-parameters"
-version = "0.16.0"
+version = "0.16.1"
 description = "E-BatP — Electrochemical Battery Parameters for DFN/P2D, SPM and SPMe models, with traceable sources and supporting experiment links"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT AND BSD-3-Clause AND CC-BY-4.0 AND CC0-1.0"
 license-files = ["LICENSE", "DATA_LICENSES.md", "src/ebp/licenses/*.txt"]
-authors = [{name = "FrankSuperG"}]
+authors = [{name = "Feng Guo"}]
 keywords = [
     "electrochemistry",
     "lithium-ion batteries",

@@ -33,7 +33,7 @@ def check_archives(dist):
         required += [p for p in (ROOT / folder).rglob("*") if p.is_file()
                      and "__pycache__" not in p.parts]
     required += [ROOT / name for name in ["README.md", "CONTRIBUTING.md", "DATA_LICENSES.md",
-                                         "LICENSE", "CITATION.cff", "CHANGELOG.md", "pyproject.toml", ".gitattributes", ".gitignore"]]
+                                         "LICENSE", "CITATION.cff", ".zenodo.json", "CHANGELOG.md", "pyproject.toml", ".gitattributes", ".gitignore"]]
     with tarfile.open(sources[0]) as source:
         prefix = source.getmembers()[0].name.split("/")[0]
         expected_data = {prefix+"/"+p.relative_to(ROOT).as_posix() for p in canonical}

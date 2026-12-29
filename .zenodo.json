@@ -1,0 +1,51 @@
+{
+  "title": "E-BatP — Electrochemical Battery Parameters",
+  "upload_type": "software",
+  "version": "0.16.1",
+  "creators": [
+    {
+      "name": "Guo, Feng",
+      "orcid": "0000-0002-5141-8672",
+      "affiliation": "Hasselt University and VITO"
+    }
+  ],
+  "description": "<p>E-BatP is a Python library and searchable catalog of lithium-ion battery model parameters for DFN/P2D, SPM and SPMe models. Version 0.16.1 covers 19 cell or study packages, 90 electrode open-circuit potential records across 13 material labels and 1,041 other parameter records, including diffusion, reaction kinetics, geometry, transport and thermal properties.</p><p>Each record documents its source and conditions. The catalog distinguishes measurements, published fits, model expressions and assumptions. It includes 51 supporting full-cell test or branch files and references to 11 external datasets. Users should check the cell and study match before combining records.</p><p>The MIT license covers original software and documentation. Experimental data and third-party implementations retain the source-specific terms in DATA_LICENSES.md and the accompanying notices. Cite the original sources for each record used.</p><p>Feng Guo acknowledges support from the Research Foundation – Flanders (FWO) through a Senior Postdoctoral Fellowship (grant number 1252326N).</p>",
+  "keywords": [
+    "electrochemistry",
+    "lithium-ion batteries",
+    "battery modeling",
+    "electrochemical parameters",
+    "electrochemical parameter database",
+    "PyBaMM",
+    "DFN",
+    "P2D",
+    "SPM",
+    "SPMe",
+    "open-circuit potential",
+    "OCP",
+    "GITT",
+    "solid-state diffusion",
+    "reaction kinetics",
+    "exchange current density",
+    "LFP",
+    "NMC",
+    "full-cell testing",
+    "data provenance",
+    "NCA",
+    "electrochemical impedance spectroscopy",
+    "EIS",
+    "US06",
+    "UDDS",
+    "WLTP",
+    "multi-rate charge/discharge"
+  ],
+  "license": "mit",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/FrankSuperG/electrochemical-battery-parameters",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}
