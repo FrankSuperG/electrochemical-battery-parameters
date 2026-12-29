@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/FrankSuperG/electrochemical-battery-parameters/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/FrankSuperG/electrochemical-battery-parameters" /></a>
+  <a href="https://doi.org/10.5281/zenodo.25758604"><img alt="DOI 10.5281/zenodo.25758604" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25758604.svg" /></a>
   <a href="https://github.com/FrankSuperG/electrochemical-battery-parameters/actions/workflows/ci.yml"><img alt="Catalog and package checks" src="https://github.com/FrankSuperG/electrochemical-battery-parameters/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code-MIT-blue" /></a>
   <a href="DATA_LICENSES.md"><img alt="Data licenses vary by source" src="https://img.shields.io/badge/data-per--source%20licenses-758d89" /></a>
@@ -234,6 +235,8 @@ ebp show a123-amp20-effective-diffusivity-soc50
 ebp export bpx-lfp18650-lfp-ocp --output formula.csv --count 2001
 ```
 
+The LFP query for CCCV tests returns the HAIDI study. Adding `--files` returns `[]` because the catalog identifies CCCV tests at the study level only.
+
 Measured OCP tables support linear interpolation and PCHIP. `.points()` returns native retained points; `.export_csv()` preserves them unless a resampling count is explicit. Formulas use a restricted AST interpreter, without `eval` or arbitrary Python imports. Non-finite inputs and out-of-domain evaluation are rejected; no default extrapolation is allowed.
 
 Original LG M50 CSVs encode current as a magnitude plus `Md=C/D`. Normalized files use **charge-positive current**, temperatures in K and source row/index references. Oxford MAT/ZIP originals stay at checksum-pinned URLs; normalized CSVs retain every time row. Source NaNs become empty fields and are counted in metadata. The 9 Ah temperature column has conflicting source descriptions, so its exact sensor/ROI identity remains unresolved. A model interface that uses discharge-positive current needs an explicit sign conversion.
@@ -329,7 +332,7 @@ Collaboration is welcome on parameter curation, source matching, electrochemical
 
 ## Citation
 
-> Guo, F. (2026). *E-BatP — Electrochemical Battery Parameters* (Version 0.16.1) [Software]. [GitHub](https://github.com/FrankSuperG/electrochemical-battery-parameters).
+> Guo, F. (2026). *E-BatP — Electrochemical Battery Parameters* (Version 0.16.1) [Computer software]. Zenodo. [10.5281/zenodo.25758604](https://doi.org/10.5281/zenodo.25758604)
 
 Report the cell or study ID, parameter or curve ID, and the variant you used. Cite the original data and model sources alongside the software.
 
